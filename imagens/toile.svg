@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Fundo toile para o envelope (forro interior / papel do envelope).
+  Padrão contínuo (repete sem emendas) com pássaros, peónias, flores e ramos,
+  no azul do convite sobre papel creme.
+  Página A4 (210 × 297 mm). Para mudar o tamanho do desenho, altere o
+  scale(...) do patternTransform em <pattern id="toile"> (0.19 = módulo de 114 mm).
+  Cores: tinta #44608A · sombra #C9D5E3 · papel #F4EEE1
+-->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     version="1.1" width="600" height="900" viewBox="0 0 600 900">
+  <title>Fundo envelope — toile azul</title>
+  <defs>
+    <!-- ===== Folha ===== -->
+    <g id="folha"><g transform="scale(1.4)">
+      <path d="M0 0 C-12 -10 -13 -28 0 -44 C13 -28 12 -10 0 0Z" fill="#F4EEE1" stroke="none"/>
+      <path d="M0 0 C12 -10 13 -28 0 -44 Q2 -22 0 0Z" fill="#C9D5E3" stroke="none"/>
+      <path d="M0 0 C-12 -10 -13 -28 0 -44 C13 -28 12 -10 0 0Z" stroke-width="1.4"/>
+      <path d="M0 3 Q1.6 -22 0 -42" stroke-width="1"/>
+      <path d="M0.5 -9 L-6 -15 M0.8 -17 L-7.5 -24 M0.8 -25 L-6.5 -32 M0.6 -33 L-3.5 -37.5 M0.8 -12 L6 -18 M0.9 -20 L7.5 -27 M0.7 -28 L5.5 -34" stroke-width="0.7"/>
+      <path d="M3 -6 L7 -10 M4 -14 L8.5 -19 M4 -22 L9 -28 M3.5 -30 L7 -34" stroke-width="0.45"/>
+      </g>
+    </g>
+    <!-- folha estreita -->
+    <g id="folhaS"><g transform="scale(1.4)">
+      <path d="M0 0 C-7 -9 -7 -22 0 -32 C7 -22 7 -9 0 0Z" fill="#F4EEE1" stroke-width="1.2"/>
+      <path d="M0 2 Q1 -15 0 -30" stroke-width="0.8"/>
+      <path d="M0.4 -8 L-3.5 -12 M0.5 -15 L-4 -20 M0.4 -22 L-2.5 -26 M0.5 -10 L3.5 -14 M0.5 -17 L4 -22" stroke-width="0.55"/>
+      </g>
+    </g>
+
+    <!-- ===== Florzinha de 5 pétalas ===== -->
+    <g id="petala">
+      <path d="M0 0 C-7 -4 -9 -13 -3.5 -17 C-1.5 -15 1.5 -15 3.5 -17 C9 -13 7 -4 0 0Z" fill="#F4EEE1" stroke-width="1.1"/>
+      <path d="M0 -3 L0 -12 M-1.8 -4 L-3.6 -11.5 M1.8 -4 L3.6 -11.5" stroke-width="0.55"/>
+    </g>
+    <g id="flor"><g transform="scale(1.45)">
+      <use xlink:href="#petala"/>
+      <use xlink:href="#petala" transform="rotate(72)"/>
+      <use xlink:href="#petala" transform="rotate(144)"/>
+      <use xlink:href="#petala" transform="rotate(216)"/>
+      <use xlink:href="#petala" transform="rotate(288)"/>
+      <circle r="3.4" fill="#C9D5E3" stroke-width="0.9"/>
+      <g fill="#44608A" stroke="none">
+        <circle cx="0" cy="-5.5" r="0.9"/><circle cx="5.2" cy="-1.7" r="0.9"/>
+        <circle cx="3.2" cy="4.5" r="0.9"/><circle cx="-3.2" cy="4.5" r="0.9"/>
+        <circle cx="-5.2" cy="-1.7" r="0.9"/>
+      </g>
+      </g>
+    </g>
+
+    <!-- ===== Botão ===== -->
+    <g id="botao"><g transform="scale(1.35)">
+      <path d="M0 0 C-5.5 -4 -5.5 -13 0 -18 C5.5 -13 5.5 -4 0 0Z" fill="#F4EEE1" stroke-width="1.1"/>
+      <path d="M0 -3 L0 -15 M-2 -4 Q-3 -9 -1.5 -14" stroke-width="0.55"/>
+      <path d="M0 1 C-4 -1 -6.5 -5 -6.5 -10 M0 1 C4 -1 6.5 -5 6.5 -10" stroke-width="1"/>
+      </g>
+    </g>
+
+    <!-- ===== Peónia ===== -->
+    <g id="petalaP">
+      <path d="M0 0 C-15 -8 -20 -30 -8 -40 C-5 -36 -2 -37 0 -41 C2 -37 5 -36 8 -40 C20 -30 15 -8 0 0Z" fill="#F4EEE1" stroke-width="1.3"/>
+      <path d="M-1 -8 Q-5 -22 -6 -33 M1 -8 Q5 -22 6 -33 M0 -9 L0 -35 M-3 -8 Q-10 -19 -12 -29 M3 -8 Q10 -19 12 -29" stroke-width="0.55"/>
+    </g>
+    <g id="petalaPs">
+      <path d="M0 0 C-15 -8 -20 -30 -8 -40 C-5 -36 -2 -37 0 -41 C2 -37 5 -36 8 -40 C20 -30 15 -8 0 0Z" fill="#C9D5E3" stroke-width="1.3"/>
+      <path d="M-1 -8 Q-5 -22 -6 -33 M1 -8 Q5 -22 6 -33 M0 -9 L0 -35" stroke-width="0.55"/>
+    </g>
+    <g id="peonia">
+      <use xlink:href="#petalaP" transform="rotate(0)"/>
+      <use xlink:href="#petalaP" transform="rotate(51.4)"/>
+      <use xlink:href="#petalaP" transform="rotate(102.8)"/>
+      <use xlink:href="#petalaP" transform="rotate(154.3)"/>
+      <use xlink:href="#petalaP" transform="rotate(205.7)"/>
+      <use xlink:href="#petalaP" transform="rotate(257.1)"/>
+      <use xlink:href="#petalaP" transform="rotate(308.6)"/>
+      <use xlink:href="#petalaPs" transform="rotate(25) scale(0.72)"/>
+      <use xlink:href="#petalaPs" transform="rotate(85) scale(0.72)"/>
+      <use xlink:href="#petalaPs" transform="rotate(145) scale(0.72)"/>
+      <use xlink:href="#petalaPs" transform="rotate(205) scale(0.72)"/>
+      <use xlink:href="#petalaPs" transform="rotate(265) scale(0.72)"/>
+      <use xlink:href="#petalaPs" transform="rotate(325) scale(0.72)"/>
+      <use xlink:href="#petalaP" transform="rotate(0) scale(0.46)"/>
+      <use xlink:href="#petalaP" transform="rotate(72) scale(0.46)"/>
+      <use xlink:href="#petalaP" transform="rotate(144) scale(0.46)"/>
+      <use xlink:href="#petalaP" transform="rotate(216) scale(0.46)"/>
+      <use xlink:href="#petalaP" transform="rotate(288) scale(0.46)"/>
+      <circle r="6" fill="#F4EEE1" stroke-width="1"/>
+      <path d="M-3 -1 C-3 -5 3 -5 3 -1 C3 2 -2 3 -1.5 0" stroke-width="0.8"/>
+      <g fill="#44608A" stroke="none">
+        <circle cx="-4" cy="3" r="0.8"/><circle cx="4" cy="3" r="0.8"/><circle cx="0" cy="4.5" r="0.8"/>
+        <circle cx="-4.5" cy="-2" r="0.7"/><circle cx="4.6" cy="-2.4" r="0.7"/>
+      </g>
+    </g>
+
+    <!-- ===== Pássaro (virado para a direita, pés em ~65,62) ===== -->
+    <g id="passaro">
+      <!-- cauda -->
+      <path d="M36 44 L2 60 L6 66 L40 50Z" fill="#F4EEE1" stroke-width="1.2"/>
+      <path d="M33 47 L5 62 M30 47 L4 61 M36 48 L8 64" stroke-width="0.55"/>
+      <!-- corpo -->
+      <path d="M97 17 C92 9 80 8 75 15 C70 22 60 24 45 28 C34 32 24 39 18 46 C30 50 36 51 44 51 C56 55 72 53 82 45 C92 38 98 31 99 25Z" fill="#F4EEE1" stroke-width="1.4"/>
+      <!-- barrete e dorso sombreados -->
+      <path d="M75 15 C80 8 92 9 97 17 C90 16 84 17 78 19Z" fill="#C9D5E3" stroke="none"/>
+      <path d="M77 13 L80 18 M81 11 L83 17 M85 10 L86 16 M89 11 L89 16 M93 13 L92 17" stroke-width="0.5"/>
+      <!-- bico e olho -->
+      <path d="M97 17.5 L109 22 L98.5 25.5Z" fill="#44608A" stroke-width="0.8"/>
+      <path d="M98 21.5 L106 22" stroke="#F4EEE1" stroke-width="0.5"/>
+      <circle cx="90" cy="19.5" r="2.4" fill="#44608A" stroke="none"/>
+      <circle cx="90.8" cy="18.8" r="0.7" fill="#F4EEE1" stroke="none"/>
+      <path d="M84 22 Q86 27 84 31" stroke-width="0.5"/>
+      <!-- peito: penas em traço -->
+      <path d="M92 31 q-3 2 -5 5 M88 34 q-3 2 -5 5 M84 38 q-3 2 -5 5 M80 42 q-3 2 -5 4 M90 35 q-2 2 -4 4 M86 40 q-3 2 -4 4 M76 46 q-3 1 -5 3 M70 48 q-3 1 -5 2 M64 50 q-3 1 -5 1 M58 51 q-3 0 -5 0" stroke-width="0.5"/>
+      <!-- asa -->
+      <path d="M79 22 C66 25 50 31 26 45 C42 46 58 44 70 38 C77 34 81 28 79 22Z" fill="#C9D5E3" stroke-width="1.2"/>
+      <path d="M76 26 C66 29 54 34 44 40 M73 31 C62 35 50 40 38 44 M68 36 C58 40 46 43 33 45" stroke-width="0.6"/>
+      <path d="M58 32 L52 38 M64 30 L57 37 M52 35 L46 41 M46 38 L40 43" stroke-width="0.5"/>
+      <path d="M78 24 q-4 2 -6 6 M74 25 q-4 3 -5 7" stroke-width="0.5"/>
+      <!-- patas -->
+      <path d="M62 52 L60 62 M60 62 L55 64 M60 62 L63 65 M68 51 L68 62 M68 62 L63 64 M68 62 L72 64" stroke-width="1"/>
+    </g>
+
+    <!-- gavinha -->
+    <path id="gavinha" d="M0 0 C6 -8 15 -9 16 -2 C16.5 3 10 4.5 8 1 C7 -1 9 -2.5 10.5 -1.5" stroke-width="0.9"/>
+
+    <!-- ===== Composição principal: pássaro no ramo com peónias ===== -->
+    <g id="grupoA">
+      <!-- ramos -->
+      <path d="M-170 260 C-120 190 -70 160 -50 80 C-30 0 30 -40 25 -120 C22 -180 60 -220 110 -250" stroke-width="2.6"/>
+      <path d="M-166 262 C-118 195 -66 164 -46 82" stroke-width="0.6"/>
+      <path d="M-48 70 C0 40 60 60 140 30" stroke-width="1.9"/>
+      <path d="M25 -120 C-20 -140 -60 -130 -100 -160" stroke-width="1.4"/>
+      <path d="M-50 80 C-90 60 -130 70 -165 40" stroke-width="1.4"/>
+      <path d="M100 42 C120 70 140 110 150 150" stroke-width="1.2"/>
+      <path d="M60 -205 C90 -190 130 -170 160 -178" stroke-width="1.2"/>
+      <path d="M-20 10 C-40 -10 -70 -20 -80 -50" stroke-width="1"/>
+      <path d="M140 30 C150 22 158 20 168 22" stroke-width="1"/>
+      <!-- gavinhas -->
+      <use xlink:href="#gavinha" transform="translate(-100 -160) rotate(-150)"/>
+      <use xlink:href="#gavinha" transform="translate(-80 -50) rotate(-110) scale(0.9)"/>
+      <use xlink:href="#gavinha" transform="translate(150 150) rotate(70)"/>
+      <use xlink:href="#gavinha" transform="translate(168 22) rotate(-20) scale(0.8)"/>
+      <use xlink:href="#gavinha" transform="translate(-130 190) rotate(160)"/>
+      <!-- folhas -->
+      <use xlink:href="#folha" transform="translate(-140 230) rotate(-70)"/>
+      <use xlink:href="#folha" transform="translate(-118 200) rotate(35) scale(0.9)"/>
+      <use xlink:href="#folha" transform="translate(-60 115) rotate(55) scale(0.95)"/>
+      <use xlink:href="#folha" transform="translate(-45 60) rotate(-35)"/>
+      <use xlink:href="#folha" transform="translate(-20 15) rotate(60) scale(0.85)"/>
+      <use xlink:href="#folha" transform="translate(15 -60) rotate(-50)"/>
+      <use xlink:href="#folha" transform="translate(28 -95) rotate(40) scale(0.9)"/>
+      <use xlink:href="#folha" transform="translate(70 -225) rotate(-25) scale(0.85)"/>
+      <use xlink:href="#folha" transform="translate(100 -245) rotate(70) scale(0.8)"/>
+      <use xlink:href="#folha" transform="translate(-30 -133) rotate(-100) scale(0.8)"/>
+      <use xlink:href="#folha" transform="translate(-70 -140) rotate(10) scale(0.75)"/>
+      <use xlink:href="#folha" transform="translate(-110 64) rotate(-120) scale(0.85)"/>
+      <use xlink:href="#folha" transform="translate(-140 58) rotate(-20) scale(0.75)"/>
+      <use xlink:href="#folha" transform="translate(125 95) rotate(-30) scale(0.8)"/>
+      <use xlink:href="#folha" transform="translate(140 125) rotate(120) scale(0.75)"/>
+      <use xlink:href="#folha" transform="translate(130 -175) rotate(-60) scale(0.75)"/>
+      <use xlink:href="#folhaS" transform="translate(-60 -25) rotate(-80)"/>
+      <use xlink:href="#folhaS" transform="translate(-75 -38) rotate(20)"/>
+      <use xlink:href="#folhaS" transform="translate(5 55) rotate(-10)"/>
+      <use xlink:href="#folhaS" transform="translate(150 24) rotate(40)"/>
+      <!-- peónias -->
+      <use xlink:href="#peonia" transform="translate(-78 145) rotate(12) scale(1.55)"/>
+      <use xlink:href="#peonia" transform="translate(38 -150) rotate(-20) scale(1.3)"/>
+      <use xlink:href="#botao" transform="translate(-100 -160) rotate(-60) scale(1.3)"/>
+      <!-- flores pequenas -->
+      <use xlink:href="#flor" transform="translate(-118 -175) rotate(10)"/>
+      <use xlink:href="#flor" transform="translate(-92 -188) rotate(40) scale(0.8)"/>
+      <use xlink:href="#flor" transform="translate(-138 -150) rotate(-15) scale(0.7)"/>
+      <use xlink:href="#flor" transform="translate(162 -182) rotate(20) scale(0.9)"/>
+      <use xlink:href="#flor" transform="translate(150 -158) scale(0.65)"/>
+      <use xlink:href="#flor" transform="translate(152 162) rotate(30)"/>
+      <use xlink:href="#flor" transform="translate(132 168) rotate(-20) scale(0.7)"/>
+      <use xlink:href="#flor" transform="translate(-168 38) rotate(5) scale(0.9)"/>
+      <use xlink:href="#flor" transform="translate(-85 -55) scale(0.75)"/>
+      <use xlink:href="#botao" transform="translate(-168 40) rotate(-80) scale(0.9)"/>
+      <use xlink:href="#botao" transform="translate(160 -178) rotate(70)"/>
+      <use xlink:href="#botao" transform="translate(110 -250) rotate(50)"/>
+      <use xlink:href="#botao" transform="translate(-60 -150) rotate(-30) scale(0.8)"/>
+      <!-- pássaro pousado -->
+      <use xlink:href="#passaro" transform="translate(84 45) scale(1.75) translate(-65 -62)"/>
+    </g>
+
+    <!-- ===== Composição secundária: ramo florido com pássaro pequeno ===== -->
+    <g id="grupoB">
+      <path d="M-130 200 C-90 140 -100 80 -60 30 C-20 -20 -40 -90 0 -140 C30 -175 70 -190 120 -200" stroke-width="2.2"/>
+      <path d="M-60 30 C-10 20 40 35 100 10" stroke-width="1.6"/>
+      <path d="M0 -140 C-40 -150 -80 -175 -110 -210" stroke-width="1.2"/>
+      <path d="M-95 110 C-130 100 -150 120 -170 100" stroke-width="1.1"/>
+      <path d="M40 22 C60 50 70 90 60 130" stroke-width="1.1"/>
+      <use xlink:href="#gavinha" transform="translate(-110 -210) rotate(-140)"/>
+      <use xlink:href="#gavinha" transform="translate(60 130) rotate(100)"/>
+      <use xlink:href="#gavinha" transform="translate(120 -200) rotate(-30) scale(0.9)"/>
+      <use xlink:href="#folha" transform="translate(-112 165) rotate(-40)"/>
+      <use xlink:href="#folha" transform="translate(-95 120) rotate(50) scale(0.85)"/>
+      <use xlink:href="#folha" transform="translate(-62 40) rotate(-60) scale(0.9)"/>
+      <use xlink:href="#folha" transform="translate(-35 -40) rotate(45)"/>
+      <use xlink:href="#folha" transform="translate(-20 -100) rotate(-45) scale(0.85)"/>
+      <use xlink:href="#folha" transform="translate(45 -175) rotate(-80) scale(0.8)"/>
+      <use xlink:href="#folha" transform="translate(80 -192) rotate(20) scale(0.75)"/>
+      <use xlink:href="#folha" transform="translate(-60 -170) rotate(-30) scale(0.8)"/>
+      <use xlink:href="#folha" transform="translate(55 75) rotate(-150) scale(0.8)"/>
+      <use xlink:href="#folha" transform="translate(65 100) rotate(40) scale(0.7)"/>
+      <use xlink:href="#folha" transform="translate(-140 110) rotate(-110) scale(0.75)"/>
+      <use xlink:href="#folhaS" transform="translate(95 12) rotate(70)"/>
+      <use xlink:href="#folhaS" transform="translate(-5 28) rotate(160)"/>
+      <use xlink:href="#peonia" transform="translate(-55 -15) rotate(30) scale(1.15)"/>
+      <use xlink:href="#flor" transform="translate(-118 -220) rotate(15)"/>
+      <use xlink:href="#flor" transform="translate(-95 -230) scale(0.7)"/>
+      <use xlink:href="#flor" transform="translate(-176 98) rotate(-10) scale(0.85)"/>
+      <use xlink:href="#flor" transform="translate(62 140) rotate(25) scale(0.9)"/>
+      <use xlink:href="#flor" transform="translate(128 -205) rotate(5) scale(0.85)"/>
+      <use xlink:href="#flor" transform="translate(-118 190) scale(0.65)"/>
+      <use xlink:href="#botao" transform="translate(-112 -212) rotate(-50)"/>
+      <use xlink:href="#botao" transform="translate(-170 100) rotate(-70) scale(0.8)"/>
+      <use xlink:href="#botao" transform="translate(120 -200) rotate(60) scale(0.9)"/>
+      <use xlink:href="#passaro" transform="translate(70 30) scale(-1.45 1.45) translate(-65 -62)"/>
+    </g>
+
+    <!-- ===== Raminho de enchimento ===== -->
+    <g id="raminho">
+      <path d="M-50 60 C-30 30 -20 0 0 -20 C15 -35 35 -45 55 -60" stroke-width="1.5"/>
+      <path d="M-5 -14 C-25 -25 -35 -45 -40 -60" stroke-width="1.1"/>
+      <use xlink:href="#gavinha" transform="translate(55 -60) rotate(-40)"/>
+      <use xlink:href="#folha" transform="translate(-38 40) rotate(-50) scale(0.8)"/>
+      <use xlink:href="#folha" transform="translate(-25 18) rotate(55) scale(0.75)"/>
+      <use xlink:href="#folha" transform="translate(18 -32) rotate(-20) scale(0.7)"/>
+      <use xlink:href="#folha" transform="translate(30 -42) rotate(80) scale(0.65)"/>
+      <use xlink:href="#folhaS" transform="translate(-28 -38) rotate(-70)"/>
+      <use xlink:href="#flor" transform="translate(-42 -64) rotate(10) scale(0.85)"/>
+      <use xlink:href="#flor" transform="translate(-20 -62) scale(0.6)"/>
+      <use xlink:href="#botao" transform="translate(55 -60) rotate(60) scale(0.9)"/>
+    </g>
+
+    <!-- conteúdo de um módulo 600 × 900 -->
+    <g id="modulo">
+      <use xlink:href="#raminho" transform="translate(555 315) rotate(15)"/>
+      <use xlink:href="#raminho" transform="translate(170 555) scale(-1 1) rotate(-10)"/>
+      <use xlink:href="#raminho" transform="translate(360 290) rotate(-25) scale(0.9)"/>
+      <use xlink:href="#raminho" transform="translate(255 855) rotate(30) scale(0.9)"/>
+      <use xlink:href="#grupoA" transform="translate(175 255)"/>
+      <use xlink:href="#grupoA" transform="translate(475 705) scale(-1 1)"/>
+      <use xlink:href="#grupoB" transform="translate(455 245) rotate(-8)"/>
+      <use xlink:href="#grupoB" transform="translate(150 700) scale(-1 1) rotate(-8)"/>
+    </g>
+
+    <pattern id="toile" patternUnits="userSpaceOnUse" width="600" height="900"
+             >
+      <rect width="600" height="900" fill="#F4EEE1"/>
+      <g fill="none" stroke="#44608A" stroke-linecap="round" stroke-linejoin="round">
+        <use xlink:href="#modulo" transform="translate(-600 -900)"/>
+        <use xlink:href="#modulo" transform="translate(0 -900)"/>
+        <use xlink:href="#modulo" transform="translate(600 -900)"/>
+        <use xlink:href="#modulo" transform="translate(-600 0)"/>
+        <use xlink:href="#modulo"/>
+        <use xlink:href="#modulo" transform="translate(600 0)"/>
+        <use xlink:href="#modulo" transform="translate(-600 900)"/>
+        <use xlink:href="#modulo" transform="translate(0 900)"/>
+        <use xlink:href="#modulo" transform="translate(600 900)"/>
+      </g>
+    </pattern>
+  </defs>
+
+  <rect width="600" height="900" fill="url(#toile)"/>
+</svg>

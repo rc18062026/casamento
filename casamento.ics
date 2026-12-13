@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Raquel e Carlos//Casamento//PT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:casamento-raquel-carlos-20270618
+DTSTAMP:20261213T120000Z
+DTSTART:20270618T123000Z
+DTEND:20270618T225900Z
+SUMMARY:Casamento Raquel & Carlos
+LOCATION:Igreja Paroquial de Gião\, Largo do Adro 15\, Gião
+DESCRIPTION:Cerimónia às 13h30. A seguir\, festa no Bosque Eventos (R. da Estrada Velha 966\, 4485-487 Mindelo).
+END:VEVENT
+END:VCALENDAR
