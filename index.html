@@ -36,16 +36,37 @@ h1{font-size:clamp(44px,7vw,76px);line-height:1}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 30px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:400;margin-bottom:6px}
 .btn:hover{color:#fff;background:#33445a}
 
-.dia{border-top:1px solid var(--line);padding-block:56px}
-.tempo{display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:24px}
-.tempo .ponto{display:flex;flex-direction:column;align-items:center;padding-top:12px}
-.tempo .ponto i{width:12px;height:12px;border-radius:50%;background:var(--ink)}
-.tempo .ponto i.vazio{background:#fff;border:1px solid var(--ink)}
-.tempo .ponto u{flex:1;width:1px;background:#cfd8e3;margin:6px 0}
-.tempo h2{font-size:clamp(24px,3vw,30px);line-height:1.2}
-.tempo p{color:var(--soft)}
-.tempo .item{padding-bottom:36px}
-.cal{margin-top:28px;font-size:15px;color:var(--soft)}
+.dia{border-top:1px solid var(--line);padding-block:clamp(56px,7vw,88px)}
+.rotulo{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
+.dia-topo h2{font-size:clamp(28px,4vw,40px);line-height:1.15;margin-bottom:clamp(28px,4vw,44px)}
+.locais{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr)}
+.local{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.mapa{position:relative;display:block;height:220px;background:var(--pale);isolation:isolate}
+.mapa iframe{width:100%;height:100%;border:0;display:block;pointer-events:none;filter:grayscale(1) contrast(1.05);transition:filter .35s}
+.mapa::after{content:"";position:absolute;inset:0;background:#3f5f86;mix-blend-mode:color;opacity:.6;transition:opacity .35s;pointer-events:none}
+.mapa:hover iframe,.mapa:focus-visible iframe{filter:none}
+.mapa:hover::after,.mapa:focus-visible::after{opacity:0}
+.info{padding:24px 26px 26px;display:flex;flex-direction:column;flex:1}
+.hora{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:12px}
+.hora b{font-weight:300;font-size:clamp(36px,4.5vw,46px);line-height:1}
+.hora span{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+.info h3,.guardar h3{font-weight:400;font-size:21px;line-height:1.3;margin:0}
+.morada{color:var(--soft);font-size:15px;margin-top:2px}
+.ir{margin-top:auto;padding-top:20px;align-self:flex-start;text-decoration:none;font-weight:400;color:var(--ink)}
+.ir span{border-bottom:1px solid currentColor}
+.ir:hover{color:var(--link)}
+.seta{position:relative;display:flex;align-items:center;justify-content:center}
+.seta::before{content:"";position:absolute;left:8px;right:8px;top:50%;border-top:1px dashed #b8c4d2}
+.seta span{position:relative;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;font-size:17px;color:var(--ink)}
+.guardar{margin-top:20px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px 28px;align-items:center;background:var(--pale);border-radius:22px;padding:22px 26px}
+.folha{width:78px;border-radius:14px;background:#fff;border:1px solid var(--line);text-align:center;overflow:hidden;line-height:1.1}
+.folha i{display:block;font-style:normal;background:var(--ink);color:#fff;font-size:12px;letter-spacing:.16em;text-transform:uppercase;padding:5px 0}
+.folha b{display:block;font-weight:300;font-size:36px;padding-top:6px}
+.folha small{display:block;font-size:12px;color:var(--soft);padding:2px 0 8px}
+.guardar p{color:var(--soft);font-size:15px}
+.botoes{display:flex;flex-wrap:wrap;gap:10px}
+.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:400;font-size:15px;transition:background .2s,color .2s}
+.pill:hover{background:var(--ink);color:#fff}
 
 .rsvp{background:var(--pale);padding-block:clamp(56px,7vw,88px)}
 .rsvp .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,56px);max-width:1180px}
@@ -95,6 +116,12 @@ footer{text-align:center;padding:40px 20px 56px;font-size:14px;color:var(--soft)
   .capa img{order:-1;width:min(62vw,260px);margin:0 auto}
   .linha{justify-content:center}
   .rsvp .wrap{grid-template-columns:1fr}
+  .locais{grid-template-columns:1fr}
+  .seta{height:48px}
+  .seta span{transform:rotate(90deg)}
+  .seta::before{left:50%;right:auto;top:6px;bottom:6px;border-top:0;border-left:1px dashed #b8c4d2}
+  .guardar{grid-template-columns:auto minmax(0,1fr)}
+  .botoes{grid-column:1/-1}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -114,19 +141,46 @@ footer{text-align:center;padding:40px 20px 56px;font-size:14px;color:var(--soft)
   </section>
 
   <section class="wrap dia" id="o-dia">
-    <div class="tempo">
-      <div class="ponto"><i></i><u></u></div>
-      <div class="item">
-        <h2>13h30 · Cerimónia</h2>
-        <p>Igreja Paroquial de Gião, Largo do Adro 15, Gião · <a href="https://www.google.com/maps/search/?api=1&amp;query=Igreja+Paroquial+de+Gi%C3%A3o%2C+Largo+do+Adro+15%2C+Gi%C3%A3o%2C+Vila+do+Conde" target="_blank" rel="noopener">Mapa</a></p>
+    <header class="dia-topo">
+      <p class="rotulo">O dia</p>
+      <h2>Sexta-feira, 18 de junho de 2027</h2>
+    </header>
+    <div class="locais">
+    <article class="local">
+      <a class="mapa" href="https://www.google.com/maps/search/?api=1&amp;query=Igreja+Paroquial+de+Gi%C3%A3o%2C+Largo+do+Adro+15%2C+Gi%C3%A3o%2C+Vila+do+Conde" target="_blank" rel="noopener" aria-label="Abrir Igreja Paroquial de Gião no Google Maps">
+        <iframe src="https://www.google.com/maps?q=Igreja+Paroquial+de+Gi%C3%A3o%2C+Largo+do+Adro+15%2C+Gi%C3%A3o%2C+Vila+do+Conde&amp;z=15&amp;output=embed" title="Mapa: Igreja Paroquial de Gião" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+      </a>
+      <div class="info">
+        <p class="hora"><b>13h30</b><span>Cerimónia</span></p>
+        <h3>Igreja Paroquial de Gião</h3>
+        <p class="morada">Largo do Adro 15, Gião, Vila do Conde</p>
+        <a class="ir" href="https://www.google.com/maps/dir/?api=1&amp;destination=Igreja+Paroquial+de+Gi%C3%A3o%2C+Largo+do+Adro+15%2C+Gi%C3%A3o%2C+Vila+do+Conde" target="_blank" rel="noopener"><span>Como chegar</span> →</a>
       </div>
-      <div class="ponto"><i class="vazio"></i></div>
+    </article>
+      <div class="seta" aria-hidden="true"><span>→</span></div>
+    <article class="local">
+      <a class="mapa" href="https://www.google.com/maps/search/?api=1&amp;query=Bosque+Eventos%2C+Mindelo%2C+Vila+do+Conde" target="_blank" rel="noopener" aria-label="Abrir Bosque Eventos no Google Maps">
+        <iframe src="https://www.google.com/maps?q=Bosque+Eventos%2C+Mindelo%2C+Vila+do+Conde&amp;z=15&amp;output=embed" title="Mapa: Bosque Eventos" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+      </a>
+      <div class="info">
+        <p class="hora"><b>A seguir</b><span>Festa</span></p>
+        <h3>Bosque Eventos</h3>
+        <p class="morada">R. da Estrada Velha 966, 4485-487 Mindelo</p>
+        <a class="ir" href="https://www.google.com/maps/dir/?api=1&amp;destination=Bosque+Eventos%2C+Mindelo%2C+Vila+do+Conde" target="_blank" rel="noopener"><span>Como chegar</span> →</a>
+      </div>
+    </article>
+    </div>
+    <div class="guardar">
+      <div class="folha" aria-hidden="true"><i>Jun</i><b>18</b><small>sexta</small></div>
       <div>
-        <h2>A seguir · Festa</h2>
-        <p>Bosque Eventos, R. da Estrada Velha 966, 4485-487 Mindelo · <a href="https://www.google.com/maps/search/?api=1&amp;query=Bosque+Eventos%2C+R.+da+Estrada+Velha+966%2C+4485-487+Mindelo" target="_blank" rel="noopener">Mapa</a></p>
+        <h3>Guardem o dia</h3>
+        <p>Juntem o casamento ao vosso calendário, já com a hora e a morada.</p>
+      </div>
+      <div class="botoes">
+        <a class="pill" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Casamento+Raquel+%26+Carlos&amp;dates=20270618T123000Z%2F20270618T225900Z&amp;location=Igreja+Paroquial+de+Gi%C3%A3o%2C+Largo+do+Adro+15%2C+Gi%C3%A3o&amp;details=Cerim%C3%B3nia+%C3%A0s+13h30.+A+seguir%2C+festa+no+Bosque+Eventos%2C+Mindelo." target="_blank" rel="noopener">Google Calendar</a>
+        <a class="pill" href="casamento.ics">iPhone / Outlook</a>
       </div>
     </div>
-    <p class="cal">Guardar no calendário: <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Casamento+Raquel+%26+Carlos&amp;dates=20270618T123000Z%2F20270618T225900Z&amp;location=Igreja+Paroquial+de+Gi%C3%A3o%2C+Largo+do+Adro+15%2C+Gi%C3%A3o&amp;details=Cerim%C3%B3nia+%C3%A0s+13h30.+A+seguir%2C+festa+no+Bosque+Eventos%2C+Mindelo." target="_blank" rel="noopener">Google</a> · <a href="casamento.ics">iPhone / Outlook</a></p>
   </section>
 
   <section class="rsvp" id="confirmar">
