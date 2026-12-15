@@ -71,7 +71,15 @@ h1{font-size:clamp(44px,7vw,76px);line-height:1}
 .grupo{display:grid;gap:8px;margin:14px 0 20px}
 .grupo label{display:flex;align-items:center;gap:12px;background:var(--field);border-radius:12px;padding:12px 16px;cursor:pointer;color:var(--ink)}
 .grupo label:has(:checked){background:#e4ebf3}
-.grupo input{width:20px;height:20px;margin:0;accent-color:var(--ink);flex:none}
+.grupo input{appearance:none;-webkit-appearance:none;width:22px;height:22px;margin:0;flex:none;border-radius:50%;border:1.5px solid #9aa8b8;background:#fff;display:grid;place-items:center;cursor:pointer}
+.grupo input:checked{border-color:var(--ink);background:var(--ink)}
+.grupo input:checked::after{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
+.grupo small{margin-left:auto;font-size:13px;color:var(--soft)}
+.junta{display:flex;gap:8px;margin:-8px 0 20px}
+.junta input{flex:1;font:inherit;color:var(--ink);background:#fff;border:1px dashed #b8c4d2;border-radius:12px;min-height:48px;padding:0 16px}
+.junta input:focus{outline:none;border:1px solid var(--link)}
+.junta button{font:inherit;color:var(--ink);background:var(--field);border:0;border-radius:12px;padding:0 16px;cursor:pointer;white-space:nowrap}
+.junta button:hover{background:var(--line)}
 .ola .btn{border:0;cursor:pointer;font:inherit;font-weight:400;margin:0}
 .ola .nao{margin-top:14px}
 .escolha{display:grid;gap:10px;margin-top:14px}
@@ -126,7 +134,7 @@ footer{text-align:center;padding:40px 20px 56px;font-size:14px;color:var(--soft)
       <div class="intro">
         <h2>Confirmar presença</h2>
         <p>Até 10 de abril de 2027. Demora um minuto.</p>
-        <p>Escrevam o primeiro e o último nome de quem responde e carreguem em <b>Procurar</b>. Quando o convite aparecer, é só dizerem se vêm.</p>
+        <p>Escrevam o primeiro e o último nome de quem responde e carreguem em <b>Procurar</b>. Quando o convite aparecer, marquem quem vem.</p>
         <p>Vêm acompanhados, trazem os miúdos ou têm alguma alergia ou dieta especial? Há espaço no formulário para nos contarem tudo.</p>
       </div>
       <div class="form" id="form">
@@ -186,41 +194,69 @@ footer{text-align:center;padding:40px 20px 56px;font-size:14px;color:var(--soft)
   };
   const ola = (pessoa) => el('strong', { textContent: 'Olá, ' + pessoa.nome.split(' ')[0] + '!' });
 
-  // Passo 1 (convites com mais de uma pessoa): escolher quem vem.
-  function mostrarConvite(pessoa, marcados) {
-    if (pessoa.pessoas.length < 2) return mostrarFormulario(pessoa, pessoa.pessoas);
-    const caixas = pessoa.pessoas.map((n) => el('input', { type: 'checkbox', value: n, checked: !marcados || marcados.includes(n) }));
-    const lista = el('div', { className: 'grupo' }, ...caixas.map((c) => el('label', {}, c, el('span', { textContent: c.value }))));
-    const seguir = el('button', { type: 'button', className: 'btn', textContent: 'Continuar' });
-    seguir.onclick = () => mostrarFormulario(pessoa, caixas.filter((c) => c.checked).map((c) => c.value));
-    caixa.replaceChildren(el('div', { className: 'ola' },
-      ola(pessoa),
-      el('p', { textContent: 'Encontrámos o vosso convite. Marquem quem vem:' }),
-      lista, seguir,
-      el('p', { className: 'nao' }, ligacao('Não são vocês? Procurar outra vez', mostrarProcura))));
-  }
+  // Passo 1: quem vem. Os nomes do convite aparecem com uma caixa redonda
+  // e dá para acrescentar mais pessoas (namorados, filhos…).
+  // Sem convite (nome fora da lista), a lista começa vazia.
+  function mostrarConvite(pessoa, antes) {
+    const doConvite = pessoa ? pessoa.pessoas : [];
+    const marcados = antes ? antes.vem : doConvite;
+    const extras = antes ? antes.extras.slice() : [];
+    const lista = el('div', { className: 'grupo' });
+    const item = (nome, marcado, extra) => {
+      const c = el('input', { type: 'checkbox', value: nome, checked: marcado });
+      c.dataset.extra = extra ? '1' : '';
+      lista.append(el('label', {}, c, el('span', { textContent: nome }), extra ? el('small', { textContent: 'acrescentado' }) : ''));
+    };
+    doConvite.forEach((n) => item(n, marcados.includes(n), false));
+    extras.forEach((n) => item(n, marcados.includes(n), true));
 
-  // Passo 2: o formulário do Tally, com o convite e a escolha já preenchidos.
-  async function mostrarFormulario(pessoa, vem) {
-    const q = new URLSearchParams({ alignLeft: 1, hideTitle: 1, transparentBackground: 1, dynamicHeight: 1 });
+    const novo = el('input', { type: 'text', placeholder: 'Nome de outra pessoa (ex.: filho, com a idade)', autocomplete: 'off' });
+    novo.setAttribute('aria-label', 'Acrescentar uma pessoa');
+    const juntarNome = () => {
+      const n = novo.value.trim().replace(/\s+/g, ' ');
+      if (!n) return novo.focus();
+      item(n, true, true);
+      novo.value = '';
+      novo.focus();
+    };
+    novo.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); juntarNome(); } };
+    const mais = el('button', { type: 'button', textContent: '+ Acrescentar' });
+    mais.onclick = juntarNome;
+
+    const seguir = el('button', { type: 'button', className: 'btn', textContent: 'Continuar' });
+    seguir.onclick = () => {
+      if (novo.value.trim()) juntarNome();
+      const cs = [...lista.querySelectorAll('input')];
+      mostrarFormulario(pessoa, {
+        vem: cs.filter((c) => c.checked).map((c) => c.value),
+        extras: cs.filter((c) => c.dataset.extra).map((c) => c.value),
+      });
+    };
+
     const topo = el('div', { className: 'ola' });
     if (pessoa) {
-      const naoVem = pessoa.pessoas.filter((n) => !vem.includes(n));
-      q.set('convidado', pessoa.nome);
-      q.set('convite', pessoa.convite);
-      q.set('vem', vem.join('\n'));
-      q.set('nao_vem', naoVem.join('\n'));
-      topo.append(ola(pessoa));
-      if (pessoa.pessoas.length > 1) {
-        topo.append(el('p', { textContent: vem.length ? 'Vêm: ' + juntar(vem) + '.' : 'Ninguém deste convite pode vir.' }));
-        if (vem.length && naoVem.length) topo.append(el('p', { textContent: 'Não vêm: ' + juntar(naoVem) + '.' }));
-        topo.append(el('p', {}, ligacao('Alterar quem vem', () => mostrarConvite(pessoa, vem)), ' · ', ligacao('Não são vocês?', mostrarProcura)));
-      } else {
-        topo.append(el('p', { textContent: 'Encontrámos o teu convite.' }), el('p', {}, ligacao('Não és tu? Procurar outra vez', mostrarProcura)));
-      }
+      topo.append(ola(pessoa), el('p', { textContent: (doConvite.length > 1 ? 'Encontrámos o vosso convite.' : 'Encontrámos o teu convite.') + ' Marquem quem vem e acrescentem quem falta:' }));
     } else {
-      topo.append(el('p', {}, ligacao('Voltar a procurar o nome', mostrarProcura)));
+      topo.append(el('strong', { textContent: 'Quem vem?' }), el('p', { textContent: 'Escrevam o nome de cada pessoa que vem e carreguem em Acrescentar.' }));
     }
+    caixa.replaceChildren(el('div', { className: 'ola' },
+      ...topo.childNodes, lista, el('div', { className: 'junta' }, novo, mais), seguir,
+      el('p', { className: 'nao' }, ligacao(pessoa ? 'Não são vocês? Procurar outra vez' : 'Voltar a procurar o nome', mostrarProcura))));
+  }
+
+  // Passo 2: o resto do formulário (Tally), com o convite e quem vem já preenchidos.
+  async function mostrarFormulario(pessoa, escolha) {
+    const q = new URLSearchParams({ alignLeft: 1, hideTitle: 1, transparentBackground: 1, dynamicHeight: 1 });
+    const vem = escolha.vem;
+    const naoVem = pessoa ? pessoa.pessoas.filter((n) => !vem.includes(n)) : [];
+    if (pessoa) { q.set('convidado', pessoa.nome); q.set('convite', pessoa.convite); }
+    q.set('vem', vem.join('\n'));
+    q.set('nao_vem', naoVem.join('\n'));
+    const topo = el('div', { className: 'ola' });
+    if (pessoa) topo.append(ola(pessoa));
+    topo.append(el('p', { textContent: vem.length ? 'Vêm: ' + juntar(vem) + '.' : 'Ninguém pode vir. Podem deixar-nos uma mensagem.' }));
+    if (vem.length && naoVem.length) topo.append(el('p', { textContent: 'Não vêm: ' + juntar(naoVem) + '.' }));
+    topo.append(el('p', {}, ligacao('Alterar quem vem', () => mostrarConvite(pessoa, escolha))));
     if (!id) {
       caixa.replaceChildren(topo, el('div', { className: 'espera' }, el('div', {}, el('strong', { textContent: 'O formulário chega em breve' }), 'Voltem a esta página daqui a uns dias.')));
       return;
@@ -304,7 +340,7 @@ footer{text-align:center;padding:40px 20px 56px;font-size:14px;color:var(--soft)
       const r = await procurar(primeiro.value, ultimo.value);
       botao.disabled = false;
       botao.textContent = 'Procurar';
-      if (r === null) return mostrarFormulario(null);
+      if (r === null) return mostrarConvite(null);
       if (r.length === 1) return mostrarConvite(r[0]);
       if (r.length > 1) {
         const escolha = el('div', { className: 'escolha' });
@@ -320,7 +356,7 @@ footer{text-align:center;padding:40px 20px 56px;font-size:14px;color:var(--soft)
       aviso.append('Não encontrámos esse nome. Confirmem a escrita, sem abreviaturas, ou experimentem outro apelido.');
       if (falhas >= 2) {
         const mesmo = el('button', { type: 'button', textContent: 'Responder mesmo assim' });
-        mesmo.onclick = () => mostrarFormulario(null);
+        mesmo.onclick = () => mostrarConvite(null);
         aviso.append(' ', mesmo);
       }
     };
