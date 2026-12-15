@@ -55,6 +55,29 @@ h1{font-size:clamp(44px,7vw,76px);line-height:1}
 .form iframe{width:100%;border:0;display:block}
 .espera{display:grid;place-items:center;text-align:center;min-height:200px;color:var(--soft)}
 .espera strong{display:block;font-weight:400;font-size:22px;color:var(--ink);margin-bottom:4px}
+.rsvp .intro p+p{margin-top:14px}
+.procura{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.procura label{display:grid;gap:6px;font-size:14px;color:var(--soft)}
+.procura input{font:inherit;color:var(--ink);background:var(--field);border:1px solid transparent;border-radius:12px;min-height:50px;padding:0 16px}
+.procura input:focus{outline:none;border-color:var(--link);background:#fff}
+.procura .btn{grid-column:1/-1;justify-self:start;border:0;cursor:pointer;font:inherit;font-weight:400;margin:6px 0 0}
+.procura .btn[disabled]{opacity:.6;cursor:progress}
+.aviso{margin-top:16px;color:var(--soft);font-size:15px}
+.aviso:empty{display:none}
+.aviso button,.outro{font:inherit;color:var(--link);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+.ola{margin-bottom:18px}
+.ola strong{display:block;font-weight:400;font-size:24px;line-height:1.25}
+.ola p{color:var(--soft);font-size:15px;margin-top:4px}
+.grupo{display:grid;gap:8px;margin:14px 0 20px}
+.grupo label{display:flex;align-items:center;gap:12px;background:var(--field);border-radius:12px;padding:12px 16px;cursor:pointer;color:var(--ink)}
+.grupo label:has(:checked){background:#e4ebf3}
+.grupo input{width:20px;height:20px;margin:0;accent-color:var(--ink);flex:none}
+.ola .btn{border:0;cursor:pointer;font:inherit;font-weight:400;margin:0}
+.ola .nao{margin-top:14px}
+.escolha{display:grid;gap:10px;margin-top:14px}
+.escolha button{font:inherit;text-align:left;background:var(--field);border:0;border-radius:12px;padding:12px 16px;cursor:pointer;color:var(--ink)}
+.escolha button:hover{background:var(--line)}
+@media (max-width:520px){.procura{grid-template-columns:1fr}}
 
 footer{text-align:center;padding:40px 20px 56px;font-size:14px;color:var(--soft)}
 :focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:6px}
@@ -103,6 +126,8 @@ footer{text-align:center;padding:40px 20px 56px;font-size:14px;color:var(--soft)
       <div class="intro">
         <h2>Confirmar presença</h2>
         <p>Até 10 de abril de 2027. Demora um minuto.</p>
+        <p>Escrevam o primeiro e o último nome de quem responde e carreguem em <b>Procurar</b>. Quando o convite aparecer, é só dizerem se vêm.</p>
+        <p>Vêm acompanhados, trazem os miúdos ou têm alguma alergia ou dieta especial? Há espaço no formulário para nos contarem tudo.</p>
       </div>
       <div class="form" id="form">
         <div class="espera"><div><strong>O formulário chega em breve</strong>Voltem a esta página daqui a uns dias.</div></div>
@@ -119,7 +144,7 @@ footer{text-align:center;padding:40px 20px 56px;font-size:14px;color:var(--soft)
   // Cole aqui o link do formulário do Tally (Share → Link), por exemplo:
   //   const RSVP_LINK = 'https://tally.so/r/w4bXyZ';
   // Enquanto estiver vazio, o site mostra «O formulário chega em breve».
-  const RSVP_LINK = '';
+  const RSVP_LINK = 'https://tally.so/r/o9Bb8O';
   // ========================================================
 
   const casamento = new Date(2027, 5, 18, 13, 30);
@@ -131,22 +156,179 @@ footer{text-align:center;padding:40px 20px 56px;font-size:14px;color:var(--soft)
   else if (dias === 0) faltam.innerHTML = '<span>' + (hoje < casamento ? 'É hoje!' : 'Obrigado por estarem connosco!') + '</span>';
   else faltam.innerHTML = '<span>Obrigado por terem estado connosco!</span>';
 
+  // ---------- Confirmação: procurar o nome na lista e abrir o formulário ----------
+  // A lista (convidados.json) é gerada por ferramentas/gerar-lista-site.mjs.
+  // Os nomes estão cifrados: só se lê a entrada de quem escreve o seu nome.
   const id = (RSVP_LINK.match(/tally\.so\/(?:r|embed)\/([A-Za-z0-9]+)/) || [])[1];
-  if (id) {
-    const caixa = document.getElementById('form');
-    const f = document.createElement('iframe');
-    const src = 'https://tally.so/embed/' + id + '?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1';
-    f.dataset.tallySrc = src;
-    f.title = 'Confirmação de presença';
-    f.height = 640;
-    f.loading = 'lazy';
-    caixa.replaceChildren(f);
-    const s = document.createElement('script');
-    s.src = 'https://tally.so/widgets/embed.js';
-    s.onload = () => { try { Tally.loadEmbeds(); } catch (e) { f.src = src; } };
-    s.onerror = () => { f.src = src; };
-    document.body.appendChild(s);
+  const caixa = document.getElementById('form');
+  const el = (tag, attrs, ...filhos) => {
+    const e = Object.assign(document.createElement(tag), attrs || {});
+    e.append(...filhos);
+    return e;
+  };
+
+  let tally;
+  function carregarTally() {
+    if (tally) return tally;
+    tally = new Promise((ok) => {
+      const s = el('script', { src: 'https://tally.so/widgets/embed.js' });
+      s.onload = () => ok(true);
+      s.onerror = () => ok(false);
+      document.body.appendChild(s);
+    });
+    return tally;
   }
+
+  const ligacao = (texto, acao) => {
+    const b = el('button', { type: 'button', className: 'outro', textContent: texto });
+    b.onclick = acao;
+    return b;
+  };
+  const ola = (pessoa) => el('strong', { textContent: 'Olá, ' + pessoa.nome.split(' ')[0] + '!' });
+
+  // Passo 1 (convites com mais de uma pessoa): escolher quem vem.
+  function mostrarConvite(pessoa, marcados) {
+    if (pessoa.pessoas.length < 2) return mostrarFormulario(pessoa, pessoa.pessoas);
+    const caixas = pessoa.pessoas.map((n) => el('input', { type: 'checkbox', value: n, checked: !marcados || marcados.includes(n) }));
+    const lista = el('div', { className: 'grupo' }, ...caixas.map((c) => el('label', {}, c, el('span', { textContent: c.value }))));
+    const seguir = el('button', { type: 'button', className: 'btn', textContent: 'Continuar' });
+    seguir.onclick = () => mostrarFormulario(pessoa, caixas.filter((c) => c.checked).map((c) => c.value));
+    caixa.replaceChildren(el('div', { className: 'ola' },
+      ola(pessoa),
+      el('p', { textContent: 'Encontrámos o vosso convite. Marquem quem vem:' }),
+      lista, seguir,
+      el('p', { className: 'nao' }, ligacao('Não são vocês? Procurar outra vez', mostrarProcura))));
+  }
+
+  // Passo 2: o formulário do Tally, com o convite e a escolha já preenchidos.
+  async function mostrarFormulario(pessoa, vem) {
+    const q = new URLSearchParams({ alignLeft: 1, hideTitle: 1, transparentBackground: 1, dynamicHeight: 1 });
+    const topo = el('div', { className: 'ola' });
+    if (pessoa) {
+      const naoVem = pessoa.pessoas.filter((n) => !vem.includes(n));
+      q.set('convidado', pessoa.nome);
+      q.set('convite', pessoa.convite);
+      q.set('vem', vem.join('\n'));
+      q.set('nao_vem', naoVem.join('\n'));
+      topo.append(ola(pessoa));
+      if (pessoa.pessoas.length > 1) {
+        topo.append(el('p', { textContent: vem.length ? 'Vêm: ' + juntar(vem) + '.' : 'Ninguém deste convite pode vir.' }));
+        if (vem.length && naoVem.length) topo.append(el('p', { textContent: 'Não vêm: ' + juntar(naoVem) + '.' }));
+        topo.append(el('p', {}, ligacao('Alterar quem vem', () => mostrarConvite(pessoa, vem)), ' · ', ligacao('Não são vocês?', mostrarProcura)));
+      } else {
+        topo.append(el('p', { textContent: 'Encontrámos o teu convite.' }), el('p', {}, ligacao('Não és tu? Procurar outra vez', mostrarProcura)));
+      }
+    } else {
+      topo.append(el('p', {}, ligacao('Voltar a procurar o nome', mostrarProcura)));
+    }
+    if (!id) {
+      caixa.replaceChildren(topo, el('div', { className: 'espera' }, el('div', {}, el('strong', { textContent: 'O formulário chega em breve' }), 'Voltem a esta página daqui a uns dias.')));
+      return;
+    }
+    const src = 'https://tally.so/embed/' + id + '?' + q;
+    const f = el('iframe', { title: 'Confirmação de presença', height: 640 });
+    f.dataset.tallySrc = src;
+    caixa.replaceChildren(topo, f);
+    if (await carregarTally() && window.Tally) { try { Tally.loadEmbeds(); return; } catch (e) {} }
+    f.src = src;
+  }
+
+  const juntar = (l) => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' e ' + l[l.length - 1];
+
+  const PARTICULAS = new Set(['de', 'da', 'do', 'das', 'dos', 'e', 'd']);
+  // Tem de ser igual à norm() de ferramentas/gerar-lista-site.mjs.
+  const norm = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    .replace(/[^a-z\s]/g, ' ').replace(/\s+/g, ' ').trim();
+  const palavras = (s) => norm(s).split(' ').filter((p) => p && !PARTICULAS.has(p));
+
+  function chavesProcura(primeiro, ultimo) {
+    const p = palavras(primeiro), u = palavras(ultimo);
+    if (!p.length) return [];
+    const apelidos = [...u.reverse(), ...p.slice(1)];
+    if (!apelidos.length) return [p[0]];
+    return [...new Set(apelidos.map((a) => p[0] + ' ' + a))].slice(0, 4);
+  }
+
+  const de64 = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
+  const para64 = (b) => btoa(String.fromCharCode(...b)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+
+  let lista;
+  const obterLista = () => lista || (lista = fetch('convidados.json', { cache: 'no-cache' })
+    .then((r) => r.ok ? r.json() : null).catch(() => null));
+
+  async function procurar(primeiro, ultimo) {
+    const L = await obterLista();
+    if (!L) return null;
+    const enc = new TextEncoder();
+    const sal = de64(L.sal);
+    const achados = new Map();
+    const ks = chavesProcura(primeiro, ultimo);
+    // Quem está na lista só com o primeiro nome (ex.: «Joana») é encontrado
+    // pelo primeiro nome, se nenhuma combinação com apelido der resultado.
+    const primeiroSo = palavras(primeiro)[0];
+    if (primeiroSo && !ks.includes(primeiroSo)) ks.push(primeiroSo);
+    for (const k of ks) {
+      if (k === primeiroSo && achados.size) break;
+      const base = await crypto.subtle.importKey('raw', enc.encode(k), 'PBKDF2', false, ['deriveBits']);
+      const bits = new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: sal, iterations: L.it }, base, 512));
+      const entradas = L.t[para64(bits.slice(32, 48))];
+      if (!entradas) continue;
+      const aes = await crypto.subtle.importKey('raw', bits.slice(0, 32), 'AES-GCM', false, ['decrypt']);
+      for (const e of entradas) {
+        const [iv, ct] = e.split('.');
+        try {
+          const p = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: de64(iv) }, aes, de64(ct))));
+          achados.set(p.nome + '|' + p.convite, p);
+        } catch (err) {}
+      }
+    }
+    return [...achados.values()];
+  }
+
+  let falhas = 0;
+  function mostrarProcura() {
+    const primeiro = el('input', { name: 'primeiro', autocomplete: 'given-name', required: true });
+    const ultimo = el('input', { name: 'ultimo', autocomplete: 'family-name', required: true });
+    const botao = el('button', { className: 'btn', textContent: 'Procurar' });
+    const aviso = el('div', { className: 'aviso' });
+    aviso.setAttribute('aria-live', 'polite');
+    const form = el('form', { className: 'procura' },
+      el('label', {}, 'Primeiro nome', primeiro),
+      el('label', {}, 'Último nome', ultimo),
+      botao);
+    form.onsubmit = async (ev) => {
+      ev.preventDefault();
+      botao.disabled = true;
+      botao.textContent = 'A procurar…';
+      aviso.replaceChildren();
+      const r = await procurar(primeiro.value, ultimo.value);
+      botao.disabled = false;
+      botao.textContent = 'Procurar';
+      if (r === null) return mostrarFormulario(null);
+      if (r.length === 1) return mostrarConvite(r[0]);
+      if (r.length > 1) {
+        const escolha = el('div', { className: 'escolha' });
+        for (const p of r) {
+          const b = el('button', { type: 'button', textContent: p.nome + ' · ' + juntar(p.pessoas) });
+          b.onclick = () => mostrarConvite(p);
+          escolha.append(b);
+        }
+        aviso.append('Encontrámos mais do que um convite. Qual é o vosso?', escolha);
+        return;
+      }
+      falhas++;
+      aviso.append('Não encontrámos esse nome. Confirmem a escrita, sem abreviaturas, ou experimentem outro apelido.');
+      if (falhas >= 2) {
+        const mesmo = el('button', { type: 'button', textContent: 'Responder mesmo assim' });
+        mesmo.onclick = () => mostrarFormulario(null);
+        aviso.append(' ', mesmo);
+      }
+    };
+    caixa.replaceChildren(form, aviso);
+    obterLista();
+  }
+
+  mostrarProcura();
 }
 </script>
 </body>
