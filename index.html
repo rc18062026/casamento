@@ -87,6 +87,8 @@ h1{font-size:clamp(44px,7vw,76px);line-height:1}
 .escolha{display:grid;gap:10px;margin-top:14px}
 .escolha button{font:inherit;text-align:left;background:var(--field);border:0;border-radius:12px;padding:12px 16px;cursor:pointer;color:var(--ink)}
 .escolha button:hover{background:var(--line)}
+.escolha button strong{display:block;font-weight:500}
+.escolha button span{display:block;font-size:.9em;color:var(--soft);margin-top:2px}
 @media (max-width:520px){.procura{grid-template-columns:1fr}}
 
 footer{text-align:center;padding:40px 20px 56px;font-size:14px;color:var(--soft)}
@@ -136,7 +138,7 @@ footer{text-align:center;padding:40px 20px 56px;font-size:14px;color:var(--soft)
       <div class="intro">
         <h2>Confirmar presença</h2>
         <p>Até 10 de abril de 2027. Demora um minuto.</p>
-        <p>Escrevam o primeiro e o último nome de quem responde e carreguem em <b>Procurar</b>. Quando o convite aparecer, marquem quem vem.</p>
+        <p>Escrevam o vosso nome e carreguem em <b>Procurar</b>. O apelido ajuda, mas não é obrigatório: se houver mais do que uma pessoa com o mesmo nome, escolhem a certa. Quando o convite aparecer, marquem quem vem.</p>
         <p>Vêm acompanhados, trazem os miúdos ou têm alguma alergia ou dieta especial? Há espaço no formulário para nos contarem tudo.</p>
       </div>
       <div class="form" id="form">
@@ -251,7 +253,7 @@ footer{text-align:center;padding:40px 20px 56px;font-size:14px;color:var(--soft)
     const q = new URLSearchParams({ alignLeft: 1, hideTitle: 1, transparentBackground: 1, dynamicHeight: 1 });
     const vem = escolha.vem;
     const naoVem = pessoa ? pessoa.pessoas.filter((n) => !vem.includes(n)) : [];
-    if (pessoa) { q.set('convidado', pessoa.nome); q.set('convite', pessoa.convite); }
+    if (pessoa) { q.set('convidado', pessoa.nome); q.set('convite', pessoa.convite); if (pessoa.lado) q.set('lado', pessoa.lado); }
     q.set('vem', vem.join('\n'));
     q.set('nao_vem', naoVem.join('\n'));
     const topo = el('div', { className: 'ola' });
@@ -326,13 +328,13 @@ footer{text-align:center;padding:40px 20px 56px;font-size:14px;color:var(--soft)
   let falhas = 0;
   function mostrarProcura() {
     const primeiro = el('input', { name: 'primeiro', autocomplete: 'given-name', required: true });
-    const ultimo = el('input', { name: 'ultimo', autocomplete: 'family-name', required: true });
+    const ultimo = el('input', { name: 'ultimo', autocomplete: 'family-name' });
     const botao = el('button', { className: 'btn', textContent: 'Procurar' });
     const aviso = el('div', { className: 'aviso' });
     aviso.setAttribute('aria-live', 'polite');
     const form = el('form', { className: 'procura' },
       el('label', {}, 'Primeiro nome', primeiro),
-      el('label', {}, 'Último nome', ultimo),
+      el('label', {}, 'Apelido (se souberem)', ultimo),
       botao);
     form.onsubmit = async (ev) => {
       ev.preventDefault();
@@ -346,16 +348,19 @@ footer{text-align:center;padding:40px 20px 56px;font-size:14px;color:var(--soft)
       if (r.length === 1) return mostrarConvite(r[0]);
       if (r.length > 1) {
         const escolha = el('div', { className: 'escolha' });
+        r.sort((a, b) => a.nome.localeCompare(b.nome, 'pt'));
         for (const p of r) {
-          const b = el('button', { type: 'button', textContent: p.nome + ' · ' + juntar(p.pessoas) });
+          const outros = p.pessoas.filter((n) => n !== p.nome);
+          const b = el('button', { type: 'button' }, el('strong', { textContent: p.nome }),
+            outros.length ? el('span', { textContent: 'com ' + juntar(outros) }) : '');
           b.onclick = () => mostrarConvite(p);
           escolha.append(b);
         }
-        aviso.append('Encontrámos mais do que um convite. Qual é o vosso?', escolha);
+        aviso.append('Há mais do que uma pessoa com esse nome. Qual és tu?', escolha);
         return;
       }
       falhas++;
-      aviso.append('Não encontrámos esse nome. Confirmem a escrita, sem abreviaturas, ou experimentem outro apelido.');
+      aviso.append('Não encontrámos esse nome. Confirmem a escrita, sem abreviaturas, ou experimentem só o primeiro nome.');
       if (falhas >= 2) {
         const mesmo = el('button', { type: 'button', textContent: 'Responder mesmo assim' });
         mesmo.onclick = () => mostrarConvite(null);
