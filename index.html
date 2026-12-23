@@ -196,7 +196,12 @@ footer{text-align:center;padding:40px 20px 56px;font-size:14px;color:var(--soft)
     b.onclick = acao;
     return b;
   };
-  const ola = (pessoa) => el('strong', { textContent: 'Olá, ' + pessoa.nome.split(' ')[0] + '!' });
+  // «Olá, Ana!», ou com o título: «Olá, Avó Dorinha!».
+  function ola(pessoa) {
+    const p = pessoa.nome.split(' '), nome = [];
+    for (const w of p) { nome.push(w); if (!TITULOS.has(norm(w))) break; }
+    return el('strong', { textContent: 'Olá, ' + nome.join(' ') + '!' });
+  }
 
   // Passo 1: quem vem. Os nomes do convite aparecem com uma caixa redonda
   // e dá para acrescentar mais pessoas (namorados, filhos…).
@@ -276,10 +281,11 @@ footer{text-align:center;padding:40px 20px 56px;font-size:14px;color:var(--soft)
   const juntar = (l) => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' e ' + l[l.length - 1];
 
   const PARTICULAS = new Set(['de', 'da', 'do', 'das', 'dos', 'e', 'd']);
+  const TITULOS = new Set(['pai', 'mae', 'avo', 'madrinha', 'padrinho', 'tia', 'tio', 'primo', 'prima']);
   // Tem de ser igual à norm() de ferramentas/gerar-lista-site.mjs.
   const norm = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
     .replace(/[^a-z\s]/g, ' ').replace(/\s+/g, ' ').trim();
-  const palavras = (s) => norm(s).split(' ').filter((p) => p && !PARTICULAS.has(p));
+  const palavras = (s) => norm(s).split(' ').filter((p) => p && !PARTICULAS.has(p) && !TITULOS.has(p));
 
   function chavesProcura(primeiro, ultimo) {
     const p = palavras(primeiro), u = palavras(ultimo);
